@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 6,
+  "fullName": "Kevin Wong",
+  "headline": "Senior Data & AI Engineer",
+  "location": "Clearwater, FL",
+  "contact": {
+    "email": "kevinwong96412@gmail.com",
+    "phone": "(727) 833-1522",
+    "linkedin": "linkedin.com/in/kevin-wong-81b082431"
+  },
+  "summary": "Senior Data & AI Engineer with approximately seven years of software and machine learning engineering experience, including three years building production LLM applications and agentic workflows. Experienced in CRM data integration, large-scale ETL, data quality and entity resolution, secure backend APIs, and production AI systems. Skilled in Python, SQL, PostgreSQL, Airflow, AWS, RAG, and LangGraph. Works with product and business stakeholders to turn ambiguous operational needs into reliable, measurable solutions.",
+  "coreStrengths": [
+    "CRM data integration and large-scale ETL",
+    "Data quality, deduplication and entity resolution",
+    "Production RAG and hybrid retrieval",
+    "LangGraph agentic workflows with human-in-the-loop review",
+    "LLM evaluation frameworks and CI quality gates",
+    "Secure backend APIs and service-to-service authentication",
+    "Inference cost optimization and production operations",
+    "Stakeholder collaboration, technical documentation and mentoring"
+  ],
+  "citizenship": "United States citizen",
+  "workAuthorization": "Authorized to work in the United States; does not require visa sponsorship now or in the future",
+  "education": [
+    {
+      "degree": "B.S. in Computer Science",
+      "school": "University of South Florida",
+      "dates": "2015–2019"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Aledade",
+      "location": "Remote",
+      "title": "Senior AI Engineer",
+      "dates": "Mar 2023 – May 2026",
+      "highlights": [
+        "Architected and deployed the company's first production RAG system over 410K clinical policy and formulary documents (~2.1M indexed chunks), combining BM25 and dense retrieval in OpenSearch with cross-encoder reranking; reduced median policy lookup time from approximately 6 minutes to 40 seconds.",
+        "Designed production LangGraph multi-agent workflows for prior-authorization processing, handling approximately 8,000 cases weekly at 94% routing precision; implemented custom Python tool execution, structured case-data exchange, output validation, error handling, retries, and human-review escalation for low-confidence results.",
+        "Established an offline AI evaluation framework using 450 curated golden Q&A pairs and LLM-as-judge scoring integrated into CI, identifying 11 quality regressions before release over 18 months.",
+        "Reduced monthly LLM inference spend by 62% ($47K to $18K) through semantic caching, prompt compression, and routing classification queries to smaller models without quality loss.",
+        "Deployed FastAPI inference services on AWS ECS with token streaming (p95 time to first token: 1.2 seconds) and per-request tracing for cost attribution and failure triage.",
+        "Implemented OAuth2/OIDC authentication, JWT access-token validation and management, API credential handling, RBAC permission checks, AWS IAM roles and policies, secrets management, and secure service-to-service authentication. Implemented PHI redaction and audit logging; applications passed two external security reviews with no high-severity findings.",
+        "Authored architecture and technical design documents, API and integration documentation, deployment instructions, and operational runbooks; documented engineering standards, conducted code reviews, led AI design reviews, and mentored four engineers.",
+        "Partnered with product managers and business stakeholders to clarify ambiguous requirements, define project scope and milestones, present prototypes, incorporate feedback into workflow and retrieval iterations, and measure routing accuracy, workflow efficiency, and escalation behavior. Participated in production handoffs and reviewed knowledge-transfer and training materials."
+      ]
+    },
+    {
+      "company": "Fullpath",
+      "location": "Miami, FL · Hybrid",
+      "title": "Software Engineer, ML Platform",
+      "dates": "Mar 2020 – Feb 2023",
+      "highlights": [
+        "Built feature-store and model-training pipelines using Airflow, Feast, and PostgreSQL, serving 140 features to six production models and reducing iteration time from approximately three weeks to four days; supported feature synchronization across machine-learning systems.",
+        "Containerized services with Docker and migrated deployments to AWS ECS, accelerating release cadence from weekly to daily.",
+        "Deployed gradient-boosted revenue-forecasting models behind a real-time API handling approximately 900 requests/second with p99 latency below 80 ms.",
+        "Launched semantic similarity search for CRM activity notes using sentence-transformers and FAISS, improving top-5 relevant-match rate from 31% to 58%.",
+        "Prototyped the company's first LLM summarization workflow using the OpenAI API, informing the team's GenAI roadmap."
+      ]
+    },
+    {
+      "company": "Fullpath",
+      "location": "Miami, FL · Hybrid",
+      "title": "Software Engineer Intern",
+      "dates": "Sep 2019 – Feb 2020",
+      "highlights": [
+        "Developed Python/Django REST APIs for a multi-tenant analytics platform serving 200+ B2B customers.",
+        "Built nightly ETL pipelines processing more than 12 million CRM records. Implemented extraction, transformation, loading, duplicate detection and removal, customer matching across identifiers, data normalization, schema reconciliation, and validation/handling of missing, inconsistent, or invalid records; reduced downstream failures by approximately 70% and improved data consistency for downstream analytics and machine-learning workflows.",
+        "Created a pytest integration suite, increasing test coverage from 34% to 81% and improving confidence in refactoring."
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "category": "Data Engineering",
+      "skills": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Airflow",
+        "ETL",
+        "data validation",
+        "deduplication",
+        "entity resolution",
+        "normalization",
+        "schema reconciliation",
+        "Feast"
+      ]
+    },
+    {
+      "category": "AI Engineering",
+      "skills": [
+        "RAG",
+        "LangGraph",
+        "LangChain",
+        "LLM tool calling",
+        "structured outputs",
+        "hybrid search",
+        "reranking",
+        "AI agents",
+        "evaluation frameworks",
+        "human-in-the-loop workflows"
+      ]
+    },
+    {
+      "category": "Backend & Integration",
+      "skills": [
+        "FastAPI",
+        "Django",
+        "REST APIs",
+        "asynchronous services",
+        "OAuth2/OIDC",
+        "JWT",
+        "API credential handling",
+        "service-to-service authentication"
+      ]
+    },
+    {
+      "category": "Cloud & Infrastructure",
+      "skills": [
+        "AWS ECS",
+        "Lambda",
+        "Bedrock",
+        "Docker",
+        "Terraform",
+        "AWS IAM",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "category": "Security & Operations",
+      "skills": [
+        "RBAC",
+        "secrets management",
+        "PHI redaction",
+        "audit logging",
+        "monitoring",
+        "testing",
+        "production troubleshooting"
+      ]
+    },
+    {
+      "category": "AI-Assisted Development",
+      "skills": [
+        "Claude Code",
+        "Cursor",
+        "ChatGPT"
+      ]
+    }
+  ],
+  "skills": [
+    "Python",
+    "SQL",
+    "PostgreSQL",
+    "Airflow",
+    "ETL",
+    "data validation",
+    "deduplication",
+    "entity resolution",
+    "data normalization",
+    "schema reconciliation",
+    "Feast",
+    "RAG",
+    "LangGraph",
+    "LangChain",
+    "LLM tool calling",
+    "structured outputs",
+    "hybrid search",
+    "BM25 and dense retrieval",
+    "cross-encoder reranking",
+    "AI agents",
+    "LLM evaluation frameworks",
+    "LLM-as-judge",
+    "golden datasets",
+    "human-in-the-loop workflows",
+    "semantic caching",
+    "prompt compression",
+    "OpenAI API",
+    "Anthropic APIs",
+    "OpenSearch",
+    "FAISS",
+    "sentence-transformers",
+    "XGBoost / gradient-boosted models",
+    "scikit-learn",
+    "pandas",
+    "Redis",
+    "FastAPI",
+    "Django",
+    "REST APIs",
+    "asynchronous services",
+    "token streaming",
+    "OAuth2/OIDC",
+    "JWT",
+    "API credential handling",
+    "service-to-service authentication",
+    "AWS ECS",
+    "AWS Lambda",
+    "AWS Bedrock",
+    "AWS IAM",
+    "S3",
+    "RDS",
+    "Docker",
+    "Terraform",
+    "GitHub Actions",
+    "RBAC",
+    "secrets management",
+    "PHI redaction",
+    "audit logging",
+    "monitoring and tracing",
+    "pytest / testing",
+    "production troubleshooting",
+    "technical documentation and runbooks",
+    "code reviews",
+    "Claude Code",
+    "Cursor",
+    "ChatGPT",
+    "TypeScript (working knowledge)",
+    "Go (working knowledge)",
+    "Kubernetes (working knowledge)"
+  ],
+  "guardrails": [
+    "Approximately 7 years of professional software and ML engineering experience; do not round up to 8+.",
+    "Approximately 3 years building production LLM applications.",
+    "No documented production MCP implementation; list MCP only as a skill, never as production experience.",
+    "No documented model fine-tuning, PyTorch/Hugging Face training, or vLLM serving.",
+    "No documented React expertise, production voice/telephony systems, or direct customer-facing external deployment of the Aledade agent.",
+    "No active security clearance, FedRAMP authorization, or federal ATO experience.",
+    "Do not claim formal people management; mentored four engineers and led design reviews.",
+    "Claude Code, Cursor and ChatGPT are AI-assisted development tools he uses; do not present them as products he built.",
+    "TypeScript, Go and Kubernetes are working knowledge only; never present them as primary or production expertise."
+  ],
+  "baseResumeMarkdown": "# KEVIN WONG\nSENIOR DATA & AI ENGINEER\nClearwater, FL  |  +1 (727) 833-1522  |  kevinwong96412@gmail.com  |  linkedin.com/in/kevin-wong-81b082431\n## PROFESSIONAL PROFILE\nSenior Data & AI Engineer with approximately seven years of software and machine learning engineering experience, including three years building production LLM applications and agentic workflows. Experienced in CRM data integration, large-scale ETL, data quality and entity resolution, secure backend APIs, and production AI systems. Skilled in Python, SQL, PostgreSQL, Airflow, AWS, RAG, and LangGraph. Works with product and business stakeholders to turn ambiguous operational needs into reliable, measurable solutions.\n## CORE TECHNICAL SKILLS\n- **Data Engineering**: Python, SQL, PostgreSQL, Airflow, ETL, data validation, deduplication, entity resolution, normalization, schema reconciliation, Feast\n- **AI Engineering**: RAG, LangGraph, LangChain, LLM tool calling, structured outputs, hybrid search, reranking, AI agents, evaluation frameworks, human-in-the-loop workflows\n- **Backend & Integration**: FastAPI, Django, REST APIs, asynchronous services, OAuth2/OIDC, JWT, API credential handling, service-to-service authentication\n- **Cloud & Infrastructure**: AWS ECS, Lambda, Bedrock, Docker, Terraform, AWS IAM, GitHub Actions\n- **Security & Operations**: RBAC, secrets management, PHI redaction, audit logging, monitoring, testing, production troubleshooting\n- **AI-Assisted Development**: Claude Code, Cursor, ChatGPT\n## PROFESSIONAL EXPERIENCE\n### Aledade | Senior AI Engineer | Remote | Mar 2023 – May 2026\n- Architected and deployed the company's first production RAG system over 410K clinical policy and formulary documents (~2.1M indexed chunks), combining BM25 and dense retrieval in OpenSearch with cross-encoder reranking; reduced median policy lookup time from approximately 6 minutes to 40 seconds.\n- Designed production LangGraph multi-agent workflows for prior-authorization processing, handling approximately 8,000 cases weekly at 94% routing precision; implemented custom Python tool execution, structured case-data exchange, output validation, error handling, retries, and human-review escalation for low-confidence results.\n- Established an offline AI evaluation framework using 450 curated golden Q&A pairs and LLM-as-judge scoring integrated into CI, identifying 11 quality regressions before release over 18 months.\n- Reduced monthly LLM inference spend by 62% ($47K to $18K) through semantic caching, prompt compression, and routing classification queries to smaller models without quality loss.\n- Deployed FastAPI inference services on AWS ECS with token streaming (p95 time to first token: 1.2 seconds) and per-request tracing for cost attribution and failure triage.\n- Implemented OAuth2/OIDC authentication, JWT access-token validation and management, API credential handling, RBAC permission checks, AWS IAM roles and policies, secrets management, and secure service-to-service authentication. Implemented PHI redaction and audit logging; applications passed two external security reviews with no high-severity findings.\n- Authored architecture and technical design documents, API and integration documentation, deployment instructions, and operational runbooks; documented engineering standards, conducted code reviews, led AI design reviews, and mentored four engineers.\n- Partnered with product managers and business stakeholders to clarify ambiguous requirements, define project scope and milestones, present prototypes, incorporate feedback into workflow and retrieval iterations, and measure routing accuracy, workflow efficiency, and escalation behavior. Participated in production handoffs and reviewed knowledge-transfer and training materials.\n### Fullpath | Software Engineer, ML Platform | Miami, FL · Hybrid | Mar 2020 – Feb 2023\n- Built feature-store and model-training pipelines using Airflow, Feast, and PostgreSQL, serving 140 features to six production models and reducing iteration time from approximately three weeks to four days; supported feature synchronization across machine-learning systems.\n- Containerized services with Docker and migrated deployments to AWS ECS, accelerating release cadence from weekly to daily.\n- Deployed gradient-boosted revenue-forecasting models behind a real-time API handling approximately 900 requests/second with p99 latency below 80 ms.\n- Launched semantic similarity search for CRM activity notes using sentence-transformers and FAISS, improving top-5 relevant-match rate from 31% to 58%.\n- Prototyped the company's first LLM summarization workflow using the OpenAI API, informing the team's GenAI roadmap.\n### Fullpath | Software Engineer Intern | Miami, FL · Hybrid | Sep 2019 – Feb 2020\n- Developed Python/Django REST APIs for a multi-tenant analytics platform serving 200+ B2B customers.\n- Built nightly ETL pipelines processing more than 12 million CRM records. Implemented extraction, transformation, loading, duplicate detection and removal, customer matching across identifiers, data normalization, schema reconciliation, and validation/handling of missing, inconsistent, or invalid records; reduced downstream failures by approximately 70% and improved data consistency for downstream analytics and machine-learning workflows.\n- Created a pytest integration suite, increasing test coverage from 34% to 81% and improving confidence in refactoring.\n## EDUCATION\nBachelor of Science in Computer Science | University of South Florida | 2015 – 2019\n## ADDITIONAL INFORMATION\nU.S. citizen. AI-assisted development: Professional and personal use of Claude Code, Cursor, and ChatGPT for repository exploration, code generation, debugging, refactoring, test development, and documentation; review generated changes, run tests, check edge cases, and assess security and maintainability before adoption.",
+  "baseCoverLetterMarkdown": "# KEVIN WONG\nSENIOR DATA & AI ENGINEER  |  Clearwater, FL\nRe: Data & AI Engineer\nDear Hiring Team,\nI'm excited to apply for the Data & AI Engineer position at Third. The opportunity to build the data architecture and AI capabilities behind a creative intelligence platform strongly aligns with my experience developing production data pipelines, backend services, semantic retrieval systems, and LLM-powered applications. I'm particularly interested in connecting fragmented performance and content data into reliable systems that generate actionable business insights.\nAt Aledade, I built production RAG infrastructure covering more than 410,000 clinical policy and formulary documents, comprising approximately 2.1 million chunks. Using hybrid OpenSearch retrieval and cross-encoder reranking, I reduced information lookup time from six minutes to 40 seconds. I also developed LangGraph-based AI workflows processing approximately 8,000 prior authorization cases weekly, achieving 94% routing precision through structured outputs, validation, and human review.\nMy data engineering experience includes building Airflow and Feast pipelines backed by PostgreSQL, supporting 140 features across six ML models and reducing model iteration time from three weeks to four days. At Fullpath, I also developed Python and Django REST APIs for multi-tenant analytics applications serving more than 200 customers and maintained ETL pipelines processing over 12 million CRM records nightly. These experiences gave me a strong foundation in database design, API integrations, asynchronous data processing, and scalable backend engineering.\nI also bring hands-on experience integrating OpenAI and Anthropic models into production workflows, implementing structured outputs and evaluation frameworks, and optimizing inference costs. I built a 450-question evaluation benchmark with automated grading and CI regression gates that caught 11 regressions before release, while reducing monthly LLM spending from $47,000 to $18,000. My broader technical background includes Python, SQL, TypeScript, Django, PostgreSQL, Redis, FastAPI, AWS, Docker, and Terraform.\nI would welcome the opportunity to bring this combination of data engineering and applied AI experience to Third. I'm motivated by building practical products from the ground up and would enjoy helping create the reliable data pipelines, semantic search capabilities, and AI-powered creative intelligence that support the company's growth.\nSincerely,\nKevin Wong",
+  "address": {
+    "street": "3869 105TH AVE N",
+    "city": "CLEARWATER",
+    "state": "FL",
+    "zip": "33762",
+    "country": "United States"
+  },
+  "requiresSponsorship": false,
+  "selfIdentification": {
+    "veteran": "No (not a protected veteran)",
+    "disability": "No",
+    "gender": "Male",
+    "hispanicLatino": "No",
+    "race": "Asian (choose \"East Asian\" if that option is listed)"
+  }
+}

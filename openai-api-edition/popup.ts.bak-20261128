@@ -1,0 +1,23 @@
+import type { JobRecord, FormField, Profile } from "../shared/types.js";
+const $ = (id:string)=>document.getElementById(id) as HTMLInputElement|HTMLTextAreaElement|HTMLButtonElement|HTMLDivElement;
+let fields:FormField[]=[];
+let job:JobRecord={id:crypto.randomUUID(),company:"",title:"",url:"",description:"",capturedAt:new Date().toISOString()};
+function status(s:string){$("status").textContent=s;}
+async function activeTab(){const [t]=await chrome.tabs.query({active:true,currentWindow:true});if(!t?.id)throw Error("No active tab");return t;}
+async function sendTab(msg:any){const t=await activeTab();return chrome.tabs.sendMessage(t.id!,msg);}
+async function init(){
+ const d=await chrome.storage.local.get(["apiKey","model","profile"]);
+ ($("apiKey") as HTMLInputElement).value=d.apiKey||"";
+ ($("model") as HTMLInputElement).value=d.model||"gpt-4.1-mini";
+ if(!d.profile){const p=await fetch(chrome.runtime.getURL("shared/profile.json")).then(r=>r.json()) as Profile;await chrome.storage.local.set({profile:p});}
+}
+$("save").addEventListener("click",async()=>{const apiKey=($("apiKey") as HTMLInputElement).value.trim();const model=($("model") as HTMLInputElement).value.trim()||"gpt-4.1-mini";await chrome.storage.local.set({apiKey,model});($("apiKey") as HTMLInputElement).value=apiKey;($("model") as HTMLInputElement).value=model;status("Settings saved locally. API key is stored on this device.");});
+$("testApi").addEventListener("click",async()=>{try{const apiKey=($("apiKey") as HTMLInputElement).value.trim();const model=($("model") as HTMLInputElement).value.trim()||"gpt-4.1-mini";if(!apiKey)throw Error("Paste your API key and click Save settings first.");await chrome.storage.local.set({apiKey,model});status("Testing API connection…");const r=await chrome.runtime.sendMessage({type:"TEST_API"});if(!r?.ok)throw Error(r?.error||"Connection test failed.");status(r.message);}catch(e){status(e instanceof Error?e.message:"Connection test failed.");}});
+$("capture").addEventListener("click",async()=>{try{const x=await sendTab({type:"EXTRACT_JOB"});job={...job,...x};($("company") as HTMLInputElement).value=x.company;($("title") as HTMLInputElement).value=x.title;($("description") as HTMLTextAreaElement).value=x.description;status("Job captured. Review the description before generating.");}catch(e){status(String(e));}});
+$("generate").addEventListener("click",async()=>{try{job.company=($("company") as HTMLInputElement).value;job.title=($("title") as HTMLInputElement).value;job.description=($("description") as HTMLTextAreaElement).value;job.url=(await activeTab()).url||"";status("Generating documents…");const r=await chrome.runtime.sendMessage({type:"GENERATE",job});if(!r.ok)throw Error(r.error);download(r.resumeData,`${safe(job.company)}_Tailored_Resume.docx`);download(r.coverData,`${safe(job.company)}_Cover_Letter.docx`);await chrome.storage.local.set({lastJob:job,latestDrafts:{resume:r.resumeMarkdown,cover:r.coverLetterMarkdown}});status("Documents generated and downloaded. Review before applying.");}catch(e){status(String(e));}});
+$("scan").addEventListener("click",async()=>{try{fields=await sendTab({type:"SCAN_FORM"});const r=await chrome.runtime.sendMessage({type:"ANSWERS",job,fields});if(!r.ok)throw Error(r.error);const answers=Array.isArray(r.answers)?r.answers:[];fields=fields.map(f=>{const a=answers.find((x:any)=>x.fieldId===f.id);return {...f,suggestedAnswer:a?.answer,confidence:a?.confidence};});renderFields();status("Fields scanned. Review every suggested answer.");}catch(e){status(String(e));}});
+$("fill").addEventListener("click",async()=>{try{const r=await sendTab({type:"FILL_FIELDS",fields});status(`Filled ${r.filled} fields. Review the page; nothing was submitted.`);}catch(e){status(String(e));}});
+function renderFields(){const root=$("formFields");root.innerHTML="";fields.forEach((f,i)=>{const d=document.createElement("div");d.className="field";const l=document.createElement("label");l.textContent=`${f.label}${f.required?" *":""}`;const small=document.createElement("small");small.textContent=`${f.type} · ${f.confidence||"review required"}`;const input=document.createElement("input");input.value=f.suggestedAnswer||"";input.addEventListener("input",()=>fields[i].suggestedAnswer=input.value);d.append(l,small,input);root.append(d);});}
+function download(data:string,name:string){const a=document.createElement("a");a.href=data;a.download=name;a.click();}
+function safe(s:string){return (s||"Company").replace(/[^a-z0-9_-]/gi,"_");}
+init().catch(e=>status(String(e)));

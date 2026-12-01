@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="popup.css"></head>
+<body><main><h1>Job Application Assistant</h1><p class="sub">ChatGPT Edition · Local-first</p>
+<label>Company<input id="company" placeholder="Company"></label><label>Role<input id="title" placeholder="Job title"></label>
+<label>Job description<textarea id="description" rows="7" placeholder="Capture a job posting or paste its description"></textarea></label>
+<div class="buttons"><button id="capture">Capture job</button><button id="prompt">Create ChatGPT prompt</button></div>
+<p class="note">The extension copies a prompt and opens ChatGPT. Paste it into your ChatGPT conversation, then paste the returned JSON into the response box below.</p>
+<label>ChatGPT response (JSON)<textarea id="response" rows="7" placeholder='{"resumeMarkdown":"...","coverLetterMarkdown":"..."}'></textarea></label>
+<button id="documents">Generate DOCX files</button>
+<h2>Application form</h2>
+<div class="buttons"><button id="scan">Scan required fields</button><button id="answerPrompt">Copy ChatGPT answer prompt</button></div>
+<p class="note">Scan on the application page, copy the answer prompt to ChatGPT, then return to that same page and paste ChatGPT's JSON response below.</p>
+<ul id="formFields"></ul>
+<label>ChatGPT field answers (JSON)<textarea id="answers" rows="5" placeholder='[{"fieldId":"...","label":"...","answer":"...","confidence":"high","rationale":"..."}]'></textarea></label>
+<button id="fill">Autofill required fields from ChatGPT answers</button>
+<p id="status" role="status"></p></main><script src="popup.js"></script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="popup.css"></head>
+<body><main><h1>Job Application Assistant</h1><p class="sub">OpenAI API Edition · Local-first</p>
+<label>OpenAI API key<input id="apiKey" type="password" placeholder="sk-..." autocomplete="off"></label>
+<label>Model<input id="model" value="gpt-4.1-mini"></label>
+<div class="buttons"><button id="save">Save settings</button><button id="testApi" class="secondary">Test API connection</button></div><div class="buttons"><button id="capture">Capture job</button></div>
+<label>Company<input id="company" placeholder="Company"></label><label>Role<input id="title" placeholder="Job title"></label>
+<label>Job description<textarea id="description" rows="7" placeholder="Capture a job posting or paste its description"></textarea></label>
+<div class="buttons"><button id="generate">Generate documents</button><button id="scan">Scan required fields &amp; autofill</button></div>
+<div id="formFields"></div><button id="fill" class="secondary">Apply edited answers</button>
+<p id="status" role="status"></p></main><script src="popup.js"></script></body></html>
